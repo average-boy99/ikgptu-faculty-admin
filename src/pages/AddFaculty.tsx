@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { branches } from "@/data/mockData";
 import { toast } from "@/hooks/use-toast";
 
@@ -13,46 +14,52 @@ const AddFaculty = () => {
   };
 
   return (
-    <div>
-      <h2 className="text-2xl font-serif font-bold text-foreground mb-6">Add Faculty</h2>
-      <Card className="rounded-sm shadow-sm max-w-4xl">
-        <CardHeader className="border-b">
-          <CardTitle className="text-lg font-serif">Faculty Details</CardTitle>
+    <div className="max-w-4xl">
+      <div className="mb-2">
+        <h2 className="text-2xl font-serif font-bold text-foreground">Add Faculty</h2>
+        <p className="text-sm text-muted-foreground mt-1">Enter details of the new guest faculty member</p>
+      </div>
+
+      <Separator className="mb-8 mt-4" />
+
+      <Card className="rounded-none shadow-sm">
+        <CardHeader className="border-b bg-muted/30 py-4">
+          <CardTitle className="text-sm font-serif font-bold">Faculty Details</CardTitle>
         </CardHeader>
-        <CardContent className="p-6">
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <CardContent className="p-8">
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label>Full Name</Label>
-              <Input placeholder="Dr. / Er. Name" className="rounded-sm" required />
+              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Full Name</Label>
+              <Input placeholder="Dr. / Er. Name" className="rounded-none" required />
             </div>
             <div className="space-y-2">
-              <Label>Department</Label>
-              <Input placeholder="Department name" className="rounded-sm" required />
+              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Department</Label>
+              <Input placeholder="Department name" className="rounded-none" required />
             </div>
             <div className="space-y-2">
-              <Label>Branch</Label>
+              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Branch</Label>
               <Select required>
-                <SelectTrigger className="rounded-sm"><SelectValue placeholder="Select branch" /></SelectTrigger>
+                <SelectTrigger className="rounded-none"><SelectValue placeholder="Select branch" /></SelectTrigger>
                 <SelectContent>
                   {branches.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Qualification</Label>
-              <Input placeholder="Ph.D. / M.Tech / etc." className="rounded-sm" required />
+              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Qualification</Label>
+              <Input placeholder="Ph.D. / M.Tech / etc." className="rounded-none" required />
             </div>
             <div className="space-y-2">
-              <Label>Joining Date</Label>
-              <Input type="date" className="rounded-sm" required />
+              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Joining Date</Label>
+              <Input type="date" className="rounded-none" required />
             </div>
             <div className="space-y-2">
-              <Label>Contact Number</Label>
-              <Input placeholder="10-digit mobile" className="rounded-sm" required />
+              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Contact Number</Label>
+              <Input placeholder="10-digit mobile" className="rounded-none" required />
             </div>
-            <div className="md:col-span-2 flex gap-3 pt-4">
-              <Button type="submit" className="rounded-sm">Submit</Button>
-              <Button type="button" variant="outline" className="rounded-sm">Cancel</Button>
+            <div className="md:col-span-2 flex gap-3 pt-6 border-t mt-2">
+              <Button type="submit" className="rounded-none px-8">Submit</Button>
+              <Button type="button" variant="outline" className="rounded-none px-8">Cancel</Button>
             </div>
           </form>
         </CardContent>
