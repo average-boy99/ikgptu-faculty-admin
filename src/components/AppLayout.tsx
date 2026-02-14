@@ -9,11 +9,11 @@ interface AppLayoutProps {
 const AppLayout = ({ children }: AppLayoutProps) => {
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex flex-col w-full">
+      <div className="min-h-screen flex flex-col w-full bg-background">
         <Header />
         <div className="flex flex-1 w-full">
           <AppSidebar />
-          <main className="flex-1 p-6 overflow-auto">
+          <main className="flex-1 p-8 lg:p-10 overflow-auto">
             {children}
           </main>
         </div>

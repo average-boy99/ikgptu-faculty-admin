@@ -1,5 +1,6 @@
 import { Users, Calendar, GitBranch, Clock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { facultyData, branches } from "@/data/mockData";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line,
@@ -31,67 +32,72 @@ const BLUE = "hsl(210, 100%, 20%)";
 const GOLD = "hsl(44, 97%, 54%)";
 
 const Dashboard = () => (
-  <div>
-    <h2 className="text-2xl font-serif font-bold text-foreground mb-6">Dashboard</h2>
+  <div className="max-w-6xl">
+    <div className="mb-8">
+      <h2 className="text-2xl font-serif font-bold text-foreground">Dashboard</h2>
+      <p className="text-sm text-muted-foreground mt-1">Overview of guest faculty records and statistics</p>
+    </div>
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+    <Separator className="mb-8" />
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
       {stats.map((s) => (
-        <Card key={s.label} className="border-t-4 border-t-primary rounded-sm shadow-sm">
-          <CardContent className="p-5 flex items-center gap-4">
-            <div className="p-3 bg-muted rounded-sm">
-              <s.icon className="h-6 w-6 text-primary" />
+        <Card key={s.label} className="border-t-[3px] border-t-primary rounded-none shadow-sm border-x-0 border-b-0">
+          <CardContent className="p-6 flex items-center gap-5">
+            <div className="p-3 bg-muted/60 rounded">
+              <s.icon className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">{s.label}</p>
-              <p className="text-3xl font-bold text-foreground">{s.value}</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wide">{s.label}</p>
+              <p className="text-2xl font-bold text-foreground mt-1">{s.value}</p>
             </div>
           </CardContent>
         </Card>
       ))}
     </div>
 
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-      <Card className="rounded-sm shadow-sm">
-        <CardContent className="p-5">
-          <h3 className="font-serif font-bold text-foreground mb-4">Branch Distribution</h3>
-          <ResponsiveContainer width="100%" height={250}>
-            <BarChart data={branchData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="branch" fontSize={12} />
-              <YAxis allowDecimals={false} fontSize={12} />
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+      <Card className="rounded-none shadow-sm">
+        <CardContent className="p-6">
+          <h3 className="font-serif font-bold text-foreground text-sm mb-6">Branch Distribution</h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <BarChart data={branchData} barSize={32}>
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(214, 32%, 91%)" />
+              <XAxis dataKey="branch" fontSize={11} tickLine={false} axisLine={false} />
+              <YAxis allowDecimals={false} fontSize={11} tickLine={false} axisLine={false} />
               <Tooltip />
-              <Bar dataKey="count" fill={BLUE} radius={[2, 2, 0, 0]} />
+              <Bar dataKey="count" fill={BLUE} radius={[1, 1, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
       </Card>
 
-      <Card className="rounded-sm shadow-sm">
-        <CardContent className="p-5">
-          <h3 className="font-serif font-bold text-foreground mb-4">Year-wise Faculty Count</h3>
-          <ResponsiveContainer width="100%" height={250}>
+      <Card className="rounded-none shadow-sm">
+        <CardContent className="p-6">
+          <h3 className="font-serif font-bold text-foreground text-sm mb-6">Year-wise Faculty Count</h3>
+          <ResponsiveContainer width="100%" height={220}>
             <LineChart data={yearData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="year" fontSize={12} />
-              <YAxis allowDecimals={false} fontSize={12} />
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(214, 32%, 91%)" />
+              <XAxis dataKey="year" fontSize={11} tickLine={false} axisLine={false} />
+              <YAxis allowDecimals={false} fontSize={11} tickLine={false} axisLine={false} />
               <Tooltip />
-              <Line type="monotone" dataKey="count" stroke={GOLD} strokeWidth={3} dot={{ fill: BLUE, r: 5 }} />
+              <Line type="monotone" dataKey="count" stroke={GOLD} strokeWidth={2} dot={{ fill: BLUE, r: 4 }} />
             </LineChart>
           </ResponsiveContainer>
         </CardContent>
       </Card>
     </div>
 
-    <Card className="rounded-sm shadow-sm">
-      <CardContent className="p-5">
-        <h3 className="font-serif font-bold text-foreground mb-4">Month-wise Distribution</h3>
-        <ResponsiveContainer width="100%" height={250}>
-          <BarChart data={monthData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="month" fontSize={12} />
-            <YAxis allowDecimals={false} fontSize={12} />
+    <Card className="rounded-none shadow-sm">
+      <CardContent className="p-6">
+        <h3 className="font-serif font-bold text-foreground text-sm mb-6">Month-wise Distribution</h3>
+        <ResponsiveContainer width="100%" height={220}>
+          <BarChart data={monthData} barSize={28}>
+            <CartesianGrid strokeDasharray="3 3" stroke="hsl(214, 32%, 91%)" />
+            <XAxis dataKey="month" fontSize={11} tickLine={false} axisLine={false} />
+            <YAxis allowDecimals={false} fontSize={11} tickLine={false} axisLine={false} />
             <Tooltip />
-            <Bar dataKey="count" fill={GOLD} radius={[2, 2, 0, 0]} />
+            <Bar dataKey="count" fill={GOLD} radius={[1, 1, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>
